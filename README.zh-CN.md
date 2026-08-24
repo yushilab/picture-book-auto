@@ -2,7 +2,7 @@
 
 > [English README](README.md) · [架构说明](docs/architecture.md) · [Architecture (English)](docs/architecture.en.md)
 
-一个本地、可追溯的“图片 + 解说”视频生产框架。它将不同内容形态的创作规则与通用生产能力分离：儿童绘本、名著解读等栏目可以使用不同模板，却共用配音、真实音频时间线、字幕、FFmpeg 渲染、质检和发布素材包。
+把图片和解说词做成竖屏短视频的小工具。你只要写好每一幕要说什么、画什么，再放入对应图片；项目会根据真实配音时长安排画面、生成同步字幕、导出视频，并整理好本地发布素材。
 
 本仓库包含：
 
@@ -24,7 +24,7 @@
 - 外部能力通过适配器接入：腾讯云是默认 TTS，FFmpeg 是默认媒体引擎。
 - 默认不调用付费 API、不自动发布；需要用户显式执行生产命令。
 
-## 快速开始
+## 从这里开始
 
 需要 Python 3.11–3.13，以及安装在 `PATH` 中的 FFmpeg/FFprobe。Windows 用户也可通过 `VIDEO_STUDIO_FFMPEG`、`VIDEO_STUDIO_FFPROBE` 配置可执行文件路径。
 
@@ -39,7 +39,14 @@ video-studio validate .\my-classics\episodes\001-first-video\episode.yaml
 video-studio synthesize .\my-classics\episodes\001-first-video\episode.yaml --dry-run
 ```
 
-编辑 `series.yaml`、`brief.yaml`、`episode.yaml` 后，按顺序运行：
+第一次使用请先看 [使用指南](docs/user-guide.zh-CN.md)。简单来说：
+
+1. 用 `init` 创建一个新项目文件夹。
+2. 在 `brief.yaml` 写下选题，在 `episode.yaml` 按镜头写“说什么、画什么”。
+3. 人工确认剧本，放入图片，再确认图片和剧本一致。
+4. 配置音色、生成配音，然后让项目自动生成字幕和视频。
+
+剧本和图片准备好后，按顺序运行：
 
 ```powershell
 video-studio approve <episode.yaml> --stage script

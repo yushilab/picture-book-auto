@@ -2,7 +2,7 @@
 
 > [中文说明](README.zh-CN.md) · [Architecture (English)](docs/architecture.en.md) · [架构说明](docs/architecture.md)
 
-A local, traceable production framework for narrated image videos. It separates content-specific creative rules from the shared production pipeline: picture books, classic-literature explainers, and future formats can use different templates while sharing voice synthesis, audio-driven timing, captions, FFmpeg rendering, quality checks, and local publishing packages.
+A tool that turns your pictures and spoken script into a vertical video with narration and captions. Write what each scene says and shows, add your images, and the project uses the real voice duration to arrange scenes, create synced captions, render the video, and prepare local posting materials.
 
 This repository contains:
 
@@ -24,7 +24,7 @@ Content template → reviewed storyboard manifest → voice / image assets
 - External services are adapters: Tencent Cloud is the default TTS provider and FFmpeg is the default media engine.
 - Paid APIs and publishing are opt-in; every production command is explicit.
 
-## Quick start
+## Start here
 
 Requires Python 3.11–3.13 and FFmpeg/FFprobe on `PATH`. On Windows, set `VIDEO_STUDIO_FFMPEG` and `VIDEO_STUDIO_FFPROBE` to explicit executable paths when needed.
 
@@ -39,7 +39,14 @@ video-studio validate .\my-classics\episodes\001-first-video\episode.yaml
 video-studio synthesize .\my-classics\episodes\001-first-video\episode.yaml --dry-run
 ```
 
-Edit `series.yaml`, `brief.yaml`, and `episode.yaml`, then run:
+For a plain-language walkthrough—from creating a project to exporting a video—read the [user guide](docs/user-guide.en.md). In short:
+
+1. Run `init` to create a new project folder.
+2. Put your idea in `brief.yaml`, then write the scene-by-scene script in `episode.yaml`.
+3. Review the script, add images, and confirm the images match the script.
+4. Configure a voice, generate audio, then let the project build captions and render the video.
+
+Once the script and images are ready, run:
 
 ```powershell
 video-studio approve <episode.yaml> --stage script
