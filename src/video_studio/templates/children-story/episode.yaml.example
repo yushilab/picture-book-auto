@@ -1,0 +1,21 @@
+schema_version: 1
+id: first-video
+title: "第一集标题"
+template: children-story
+source:
+  core_problem: "主角遇到的小问题"
+publishing:
+  platform_title: "第一集发布标题"
+  description: "发布正文、互动引导和话题标签。"
+  cover_image: "assets/cover/cover.png"
+  cover_headline: "封面短标题"
+shots:
+  - id: "01"
+    narration: "在这里填写第一镜旁白。"
+    subtitle: "在这里填写第一镜旁白。"
+    image: "assets/images/01-opening.png"
+    visual_focus: "主角、地点、可见事件和固定视觉锚点。"
+    animation: "缓慢推进，突出主角动作。"
+    min_hold_ms: 700
+    emotion_category: peaceful
+    emotion_intensity: 120

@@ -1,0 +1,26 @@
+schema_version: 1
+id: share-a-seat
+title: "留一个座位"
+template: children-story
+source:
+  core_problem: "小兔子先占满长椅，后来发现朋友没有地方坐。"
+publishing:
+  platform_title: "小兔子留了一个座位"
+  description: "一个关于给朋友留空间的儿童绘本示例。"
+  cover_image: "assets/cover/cover.png"
+  cover_headline: "留个位置吧"
+shots:
+  - id: "01"
+    narration: "花园长椅上，小兔子把玩具摆得满满的。"
+    subtitle: "小兔子把长椅摆满了。"
+    image: "assets/images/01-full-bench.png"
+    visual_focus: "穿蓝色背带裤的小兔子坐在花园长椅中央，身边摆满玩具。"
+    animation: "镜头轻轻推进到长椅和玩具。"
+    min_hold_ms: 700
+  - id: "02"
+    narration: "小熊来了，却找不到可以坐下的位置。"
+    subtitle: "小熊没有位置坐。"
+    image: "assets/images/02-no-seat.png"
+    visual_focus: "小熊站在长椅旁，小兔子看见他，玩具和长椅保持连续。"
+    animation: "小熊停下，小兔子转头看他。"
+    min_hold_ms: 1200

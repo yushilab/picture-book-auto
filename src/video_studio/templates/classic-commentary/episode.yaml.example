@@ -1,0 +1,28 @@
+schema_version: 1
+id: first-commentary
+title: "第一期名著解读"
+template: classic-commentary
+source:
+  work: "作品名"
+  edition: "采用的版本或公开来源"
+  scope: "第一回"
+  thesis: "本集的核心观点"
+  claims:
+    - claim: "一个可核验的判断"
+      evidence: "对应章节、情节或短引的位置"
+      review_required: true
+publishing:
+  platform_title: "第一期名著解读标题"
+  description: "发布正文、观点摘要和话题标签。"
+  cover_image: "assets/cover/cover.png"
+  cover_headline: "一个解读问题"
+shots:
+  - id: "01"
+    narration: "在这里用一个问题或反差开启解读。"
+    subtitle: "在这里用一个问题或反差开启解读。"
+    image: "assets/images/01-hook.png"
+    visual_focus: "作品时代、人物、场景或信息图构图；避免画内文字。"
+    animation: "缓慢推进至人物或关键物件。"
+    min_hold_ms: 700
+    emotion_category: peaceful
+    emotion_intensity: 110

@@ -1,0 +1,28 @@
+.env
+.venv/
+.vendor/
+__pycache__/
+*.py[cod]
+*.egg-info/
+tmp/
+
+# Existing private productions and unverified media are deliberately kept local.
+# The public starter project contains only src/, templates/, examples/, docs/, tests/, and skills/.
+艾拉的成长日记/
+小熊波比/
+episodes/
+assets/
+scripts/
+story-foundation.md
+
+# Keep the compact, no-media examples runnable and visible.
+!examples/**/episodes/
+!examples/**/episodes/**
+
+# Legacy code and documentation remain in the private working directory.
+src/picturebook/
+prompts/
+docs/local-setup.md
+docs/optimization-backlog.md
+docs/product-requirements-v1.md
+docs/workflow.md

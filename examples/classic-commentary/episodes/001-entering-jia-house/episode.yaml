@@ -1,0 +1,33 @@
+schema_version: 1
+id: entering-jia-house
+title: "初进贾府，她先看见了什么"
+template: classic-commentary
+source:
+  work: "红楼梦"
+  edition: "使用者选定的版本"
+  scope: "第三回"
+  thesis: "初入贾府的描写同时呈现陌生环境与人物的谨慎观察。"
+  claims:
+    - claim: "解读以林黛玉的初入视角串联环境与礼法。"
+      evidence: "第三回相关情节；使用前需按选定版本复核。"
+      review_required: true
+publishing:
+  platform_title: "《红楼梦》：林黛玉初进贾府看见了什么？"
+  description: "名著解读结构示例；发布前需按选定版本完成出处核验。"
+  cover_image: "assets/cover/cover.png"
+  cover_headline: "初进贾府"
+shots:
+  - id: "01"
+    narration: "林黛玉初进贾府，看到的不只是热闹。"
+    subtitle: "她看见的不只是热闹。"
+    image: "assets/images/01-arrival.png"
+    visual_focus: "古典宅院门前的年轻旅人视角，人物、车马与建筑无画内文字。"
+    animation: "从门匾外的远景缓慢推进到人物神情。"
+    min_hold_ms: 700
+  - id: "02"
+    narration: "每一次称呼和落座，都在告诉她这里的规矩。"
+    subtitle: "称呼和落座都有规矩。"
+    image: "assets/images/02-rules.png"
+    visual_focus: "室内会客场景，以座位秩序和人物动作表现礼法，避免直接书写原文。"
+    animation: "镜头缓慢横移，依次经过座位和人物。"
+    min_hold_ms: 1200

@@ -1,0 +1,13 @@
+schema_version: 1
+template: classic-commentary
+topic: "从《红楼梦》第三回看林黛玉如何观察贾府的规则"
+audience: "希望快速理解古典名著的普通读者"
+source:
+  work: "红楼梦"
+  edition: "使用者选定的版本"
+  scope: "第三回"
+  thesis: "初入贾府的描写同时呈现陌生环境与人物的谨慎观察。"
+review_checklist:
+  - "确认使用的版本和章节范围。"
+  - "事实与创作者解读分别标记。"
+  - "只使用必要的短引或情节概述。"

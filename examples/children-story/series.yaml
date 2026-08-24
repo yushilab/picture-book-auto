@@ -1,0 +1,11 @@
+schema_version: 1
+name: "儿童绘本最小示例"
+content_template: children-story
+voice:
+  provider: tencent
+  voice_type: null
+subtitles:
+  font_name: "Microsoft YaHei"
+  font_size: 8
+render:
+  bgm: null

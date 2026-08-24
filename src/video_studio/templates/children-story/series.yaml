@@ -1,0 +1,34 @@
+schema_version: 1
+name: "__PROJECT_NAME__"
+content_template: children-story
+output:
+  width: 1080
+  height: 1920
+  aspect_ratio: "9:16"
+  fps: 30
+voice:
+  provider: tencent
+  voice_type: null # 在本地 series.yaml 填入已选定的腾讯音色 ID。
+  codec: wav
+  sample_rate: 24000
+  speed: -1.0
+  emotion_category: peaceful
+  emotion_intensity: 120
+subtitles:
+  font_name: "Microsoft YaHei"
+  font_size: 8
+  primary_ass_color: "&H00FFFFFF"
+  outline_ass_color: "&H00202020"
+  outline_width: 1.0
+  margin_left: 72
+  margin_right: 72
+  margin_v: 48
+  caption_strategy: split_by_punctuation
+render:
+  zoom_rate: 0.00025
+  zoom_max: 1.055
+  bgm: null
+visual_style:
+  rule: "插画无画内文字、水印或 Logo；角色外形、服装和场景锚点跨镜一致。"
+publishing:
+  platforms: [douyin, xiaohongshu]

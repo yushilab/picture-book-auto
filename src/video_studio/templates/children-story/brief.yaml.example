@@ -1,0 +1,10 @@
+schema_version: 1
+template: children-story
+topic: "一个孩子能够理解的小问题与主动选择"
+audience: "3–6 岁儿童与亲子家庭"
+source: {}
+review_checklist:
+  - "一集只解决一个可见问题。"
+  - "开头三秒交代地点、主角和事件。"
+  - "角色改正必须由自己主动完成。"
+  - "确认角色、服装、道具和场景锚点跨镜连续。"

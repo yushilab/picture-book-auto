@@ -1,0 +1,14 @@
+schema_version: 1
+template: classic-commentary
+topic: "围绕一个章节或人物关系提出一个可证明的解读观点"
+audience: "希望快速理解古典名著的普通读者"
+source:
+  work: "作品名"
+  edition: "采用的版本或公开来源"
+  scope: "章节/篇目范围"
+  thesis: "本集只讨论的一条核心观点"
+review_checklist:
+  - "明确作品、版本和章节范围。"
+  - "每个事实性判断有可复核的出处或依据。"
+  - "引用短而必要，不以长段原文替代解读。"
+  - "区分原文事实、合理推论与创作者观点。"
