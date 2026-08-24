@@ -1,5 +1,7 @@
 # 架构说明
 
+> [English](architecture.en.md)
+
 ## 定位
 
 Video Narrative Studio 是生产引擎，不是单一内容账号的脚本集合。它支持“静态或 AI 图片 + 旁白 + 字幕 + 轻动画”的竖屏视频；儿童绘本、名著解读和后续科普栏目是可插拔内容模板。
