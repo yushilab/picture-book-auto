@@ -2,7 +2,7 @@
 
 > [中文说明](README.zh-CN.md) · [Architecture (English)](docs/architecture.en.md) · [架构说明](docs/architecture.md)
 
-A tool that turns your pictures and spoken script into a vertical video with narration and captions. Write what each scene says and shows, add your images, and the project uses the real voice duration to arrange scenes, create synced captions, render the video, and prepare local posting materials.
+A tool that can generate images and narration scripts, then combine them into a video. Write what each scene says and shows, add the corresponding images, and the project uses the real voice duration to arrange scenes, create synced captions, render the video, and prepare local posting materials.
 
 This repository contains:
 
