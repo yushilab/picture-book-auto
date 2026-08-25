@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field, PositiveInt, field_validator
+from pydantic import BaseModel, Field, PositiveInt, field_validator, model_validator
 
 
 class OutputSettings(BaseModel):
@@ -50,7 +50,7 @@ class VoiceSettings(BaseModel):
 class ProjectConfig(BaseModel):
     schema_version: Literal[1] = 1
     name: str = Field(min_length=1)
-    content_template: Literal["children-story", "classic-commentary"]
+    content_template: Literal["children-story", "classic-commentary", "single-clip-narration"]
     output: OutputSettings = Field(default_factory=OutputSettings)
     voice: VoiceSettings = Field(default_factory=VoiceSettings)
     subtitles: SubtitleSettings = Field(default_factory=SubtitleSettings)
@@ -66,11 +66,38 @@ class PublishingPackage(BaseModel):
     cover_headline: str = Field(min_length=1, max_length=30)
 
 
+class ClipAttribution(BaseModel):
+    url: str = Field(min_length=1)
+    platform: str = Field(min_length=1)
+    author: str = Field(min_length=1)
+    license: str = Field(min_length=1)
+    retrieved_at: str = Field(min_length=1)
+
+
+class SingleClipMedia(BaseModel):
+    type: Literal["single_clip"]
+    file: str = Field(min_length=1)
+    original_audio: Literal["mute"] = "mute"
+    trim_start_ms: int = Field(default=0, ge=0)
+    trim_end_ms: int = Field(gt=0)
+    source: ClipAttribution
+
+    @model_validator(mode="after")
+    def selected_range_is_valid(self) -> "SingleClipMedia":
+        if self.trim_end_ms <= self.trim_start_ms:
+            raise ValueError("media.trim_end_ms must be greater than media.trim_start_ms")
+        return self
+
+    @property
+    def duration_ms(self) -> int:
+        return self.trim_end_ms - self.trim_start_ms
+
+
 class Shot(BaseModel):
     id: str
     narration: str = Field(min_length=1)
     subtitle: str | None = None
-    image: str = Field(min_length=1)
+    image: str | None = None
     visual_focus: str = Field(min_length=1)
     animation: str = Field(min_length=1)
     min_hold_ms: int = Field(default=600, ge=0, le=10_000)
@@ -82,8 +109,9 @@ class EpisodeManifest(BaseModel):
     schema_version: Literal[1] = 1
     id: str = Field(pattern=r"^[a-z0-9][a-z0-9-]*$")
     title: str = Field(min_length=1)
-    template: str
+    template: Literal["children-story", "classic-commentary", "single-clip-narration"]
     source: dict[str, Any] = Field(default_factory=dict)
+    media: SingleClipMedia | None = None
     publishing: PublishingPackage
     shots: list[Shot] = Field(min_length=1)
 
@@ -96,10 +124,21 @@ class EpisodeManifest(BaseModel):
             raise ValueError(f"shot ids must be sequential: expected {expected}, got {actual}")
         return shots
 
+    @model_validator(mode="after")
+    def media_matches_template(self) -> "EpisodeManifest":
+        if self.template == "single-clip-narration":
+            if self.media is None:
+                raise ValueError("single-clip-narration requires a media block")
+        elif self.media is not None:
+            raise ValueError("media is only supported by the single-clip-narration template")
+        elif any(shot.image is None for shot in self.shots):
+            raise ValueError("image-based templates require image for every shot")
+        return self
+
 
 class Brief(BaseModel):
     schema_version: Literal[1] = 1
-    template: str
+    template: Literal["children-story", "classic-commentary", "single-clip-narration"]
     topic: str = Field(min_length=1)
     audience: str = Field(min_length=1)
     source: dict[str, Any] = Field(default_factory=dict)

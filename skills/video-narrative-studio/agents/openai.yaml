@@ -1,4 +1,4 @@
 interface:
   display_name: "Video Narrative Studio"
-  short_description: "Plan and produce image-plus-narration videos"
-  default_prompt: "Use $video-narrative-studio to plan and produce a narrated image video."
+  short_description: "Plan image or single-clip narrated videos"
+  default_prompt: "Use $video-narrative-studio to plan and produce a narrated image or single-clip video."

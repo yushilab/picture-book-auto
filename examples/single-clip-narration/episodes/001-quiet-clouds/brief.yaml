@@ -1,0 +1,10 @@
+schema_version: 1
+template: single-clip-narration
+topic: "用一条云层移动的素材，讲一个关于慢下来的短观点"
+audience: "短视频平台的普通观众"
+source:
+  visual_direction: "连续云层或天空画面；本示例不包含实际视频。"
+review_checklist:
+  - "发布前在真实素材页核验许可证、作者和使用范围。"
+  - "旁白总时长不超过选定片段。"
+  - "原视频音轨完全静音。"

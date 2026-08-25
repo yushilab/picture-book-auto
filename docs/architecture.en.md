@@ -25,6 +25,7 @@ providers/ + media.py     Tencent TTS and FFmpeg/FFprobe adapters
 - `series.yaml` contains series-level defaults for output, voice, captions, rendering, visual style, and publishing. It never contains credentials.
 - `brief.yaml` captures the episode topic and review criteria. The classic-commentary template also requires work, edition/source, scope, thesis, and evidence checks.
 - `episode.yaml` is the only renderable content manifest. Every shot binds narration, subtitle, image path, visual focus, animation, and hold time.
+- The single-clip mode uses `media` to record the local video, selected range, and source/licence; its original audio is always muted.
 - `state/review.yaml` records explicit human approvals independently of creative data.
 - `runs/` contains regenerated artifacts: audio timeline, captions, QA, and run report.
 
@@ -61,12 +62,13 @@ The Tencent adapter isolates the SDK and the Windows cURL fallback. Adding anoth
 |---|---|---|
 | `children-story` | a child-scale problem, stable character anchors, emotional choice | age suitability, continuity, non-preachy resolution |
 | `classic-commentary` | work/edition, scope, thesis, claims and evidence | source review, fact-vs-inference distinction, short necessary quotations |
+| `single-clip-narration` | one licensed clip, selected range, source and licence | asset licence, narration must fit the range, complete source-audio mute |
 
 Every template must compile to sequential shot IDs; that common contract enables shared media production.
 
 ## Quality and safety
 
-Every render writes `runs/run-report.json` with its command, artifacts, and checks. Quality gates cover asset completeness, MP4 decodability, output dimensions, and caption/audio timing.
+Every render writes `runs/run-report.json` with its command, artifacts, and checks. Single-clip renders also record the source file hash, selected range, and licence attribution. Quality gates cover asset completeness, MP4 decodability, output dimensions, and caption/audio timing.
 
 `state/review.yaml` is a hard human gate: script and asset approvals are required before paid TTS, asset approval is required before rendering, and successful QA plus final approval are required before packaging. Use `video-studio approve <episode.yaml> --stage <script|assets|final>` to record a decision.
 

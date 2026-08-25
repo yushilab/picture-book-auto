@@ -23,7 +23,7 @@ python -m pip install -e .
 video-studio init children-story .\my-first-video --name "My First Video"
 ```
 
-This creates `my-first-video`. For source-based commentary, use `classic-commentary` instead of `children-story`.
+This creates `my-first-video`. For source-based commentary, use `classic-commentary` instead of `children-story`. If you already have one licensed video clip, use `single-clip-narration`.
 
 ## The three files to edit
 
@@ -34,6 +34,16 @@ Open `my-first-video\episodes\001-first-video\`:
 - `state\review.yaml` records human script, asset, and final-video approvals.
 
 Start by replacing the placeholder text. Each `image` path in `episode.yaml` must match the real file path; for example, `assets/images/01-opening.png` belongs in that exact location.
+
+## Narrate one video clip
+
+`single-clip-narration` does not need a separate image for every scene. Put an already downloaded, licensed video in `assets/clips/`, then complete the `media` block in `episode.yaml`:
+
+- `file`: local clip path;
+- `trim_start_ms` and `trim_end_ms`: the selected source range;
+- `source`: original asset page, platform, author, licence, and download date.
+
+The complete original audio track is muted; source music, speech, and ambience are not retained. The render outputs only generated narration and optional BGM. Narration plus holds must fit inside the selected source range. The first version does not loop, extend, or assemble multiple clips.
 
 ## Recommended workflow
 
@@ -89,4 +99,5 @@ Find the final video and handoff files in `output/`. Upload them yourself; the p
 - **FFmpeg is missing**: install FFmpeg and add it to `PATH`, or set `VIDEO_STUDIO_FFMPEG` and `VIDEO_STUDIO_FFPROBE`.
 - **An image or audio file is missing**: compare the paths in `episode.yaml` with filenames in the project folder.
 - **You are not ready to buy TTS**: finish the script and images first, and use `synthesize --dry-run`; configure a voice and credentials only when ready to produce audio.
+- **The single clip is too short**: shorten narration, reduce holds, or select a longer continuous range. The default workflow does not loop source footage.
 - **You need another voice provider**: Tencent is the default. Voice providers are isolated behind an adapter so developers can add one without changing scripts or rendering.

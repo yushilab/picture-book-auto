@@ -1,0 +1,12 @@
+schema_version: 1
+name: "单条视频解说最小示例"
+content_template: single-clip-narration
+voice:
+  provider: tencent
+  voice_type: null
+  speed: -0.5
+subtitles:
+  font_name: "Microsoft YaHei"
+  font_size: 8
+render:
+  bgm: null

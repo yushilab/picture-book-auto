@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "video-narrative-studio"
-version = "0.2.0"
+version = "0.3.0"
 description = "Portable production pipeline for narrated image videos"
 requires-python = ">=3.11,<3.14"
 dependencies = [
@@ -22,4 +22,4 @@ video-studio = "video_studio.cli:app"
 where = ["src"]
 
 [tool.setuptools.package-data]
-video_studio = ["templates/**/*.yaml"]
+video_studio = ["templates/*/*"]

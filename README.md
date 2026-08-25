@@ -39,6 +39,14 @@ video-studio validate .\my-classics\episodes\001-first-video\episode.yaml
 video-studio synthesize .\my-classics\episodes\001-first-video\episode.yaml --dry-run
 ```
 
+If you already have one licensed video clip, use this project type instead:
+
+```powershell
+video-studio init single-clip-narration .\my-clip-video --name "My Clip Narration"
+```
+
+This mode completely mutes the original audio, keeps the video picture, and adds your narration, captions, and optional BGM. It does not loop or assemble multiple clips by default.
+
 For a plain-language walkthrough—from creating a project to exporting a video—read the [user guide](docs/user-guide.en.md). In short:
 
 1. Run `init` to create a new project folder.

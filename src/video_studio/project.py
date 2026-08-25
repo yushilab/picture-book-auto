@@ -34,7 +34,7 @@ def project_root_for_episode(episode_path: Path) -> Path:
 
 
 def initialise_project(template: str, destination: Path, name: str) -> Path:
-    if template not in {"children-story", "classic-commentary"}:
+    if template not in {"children-story", "classic-commentary", "single-clip-narration"}:
         raise ValueError(f"Unsupported template: {template}")
     destination = destination.resolve()
     if destination.exists() and any(destination.iterdir()):
@@ -47,7 +47,7 @@ def initialise_project(template: str, destination: Path, name: str) -> Path:
         target_root = destination if item.name == "series.yaml" else episode_root
         target = target_root / item.name.replace(".example", "")
         target.write_text(item.read_text(encoding="utf-8").replace("__PROJECT_NAME__", name), encoding="utf-8")
-    for directory in (episode_root / "assets" / "images", episode_root / "assets" / "cover", episode_root / "audio", episode_root / "runs", episode_root / "output", episode_root / "state"):
+    for directory in (episode_root / "assets" / "images", episode_root / "assets" / "clips", episode_root / "assets" / "cover", episode_root / "audio", episode_root / "runs", episode_root / "output", episode_root / "state"):
         directory.mkdir(parents=True, exist_ok=True)
     (episode_root / "state" / "review.yaml").write_text(
         "phase: script_review\nscript_approved: false\nassets_approved: false\nfinal_approved: false\n",

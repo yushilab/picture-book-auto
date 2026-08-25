@@ -1,0 +1,30 @@
+schema_version: 1
+id: first-single-clip
+title: "第一条视频解说"
+template: single-clip-narration
+source:
+  thesis: "一句能被连续画面自然承载的核心观点。"
+media:
+  type: single_clip
+  file: assets/clips/source.mp4
+  original_audio: mute
+  trim_start_ms: 0
+  trim_end_ms: 30000
+  source:
+    url: "https://素材原始页面"
+    platform: "素材平台名称"
+    author: "素材作者"
+    license: "许可证名称"
+    retrieved_at: "2026-08-25"
+publishing:
+  platform_title: "第一条视频解说标题"
+  description: "发布正文、观点摘要和话题标签。"
+  cover_image: "assets/cover/cover.png"
+  cover_headline: "封面短标题"
+shots:
+  - id: "01"
+    narration: "在这里写第一段解说。"
+    subtitle: "在这里写第一段解说。"
+    visual_focus: "说明这段连续画面如何支持解说，但不要虚构画面细节。"
+    animation: "使用原视频的自然运动，不拼接、不循环。"
+    min_hold_ms: 700

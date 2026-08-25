@@ -1,0 +1,11 @@
+schema_version: 1
+template: single-clip-narration
+topic: "用一条已授权素材视频承载的一段简短解说"
+audience: "短视频平台的普通观众"
+source:
+  visual_direction: "先选一条能自然支撑话题的连续画面，再按可用时长写解说。"
+review_checklist:
+  - "确认视频可用于预期发布用途，并保存素材页、作者和许可证。"
+  - "解说内容不描述画面中不存在的具体细节。"
+  - "旁白加停留时间不得超过选定视频片段时长。"
+  - "原视频音轨必须完整静音，不保留未经授权的音乐或人声。"

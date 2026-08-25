@@ -39,6 +39,14 @@ video-studio validate .\my-classics\episodes\001-first-video\episode.yaml
 video-studio synthesize .\my-classics\episodes\001-first-video\episode.yaml --dry-run
 ```
 
+若你已经找到一条可使用的视频素材，可将第一条 `init` 命令改成：
+
+```powershell
+video-studio init single-clip-narration .\my-clip-video --name "我的视频解说"
+```
+
+该模式会完整静音原视频音轨，只保留画面，再叠加自己的配音、字幕和可选 BGM；默认不循环、不拼接视频。
+
 第一次使用请先看 [使用指南](docs/user-guide.zh-CN.md)。简单来说：
 
 1. 用 `init` 创建一个新项目文件夹。

@@ -1,0 +1,36 @@
+schema_version: 1
+id: quiet-clouds
+title: "慢一点，看见天空"
+template: single-clip-narration
+source:
+  thesis: "不必急着填满每一分钟，留一点空白也能让人重新看见自己。"
+media:
+  type: single_clip
+  file: assets/clips/clouds.mp4
+  original_audio: mute
+  trim_start_ms: 0
+  trim_end_ms: 30000
+  source:
+    url: "https://example.com/replace-with-the-real-asset-page"
+    platform: "Example only"
+    author: "Replace with the real author"
+    license: "Replace with the applicable license"
+    retrieved_at: "2026-08-25"
+publishing:
+  platform_title: "慢一点，看见天空"
+  description: "单条已授权视频解说的结构示例。"
+  cover_image: "assets/cover/cover.png"
+  cover_headline: "慢一点"
+shots:
+  - id: "01"
+    narration: "有时候，我们不是没有方向，只是走得太快。"
+    subtitle: "有时候，只是走得太快。"
+    visual_focus: "连续云层缓慢移动，画面只作为情绪背景，不承担具体事实说明。"
+    animation: "使用原视频自然运动。"
+    min_hold_ms: 700
+  - id: "02"
+    narration: "停一停，看看天空，也看看自己。"
+    subtitle: "停一停，看看自己。"
+    visual_focus: "云层仍然连续移动，结尾保留自然留白。"
+    animation: "不循环，不使用额外转场。"
+    min_hold_ms: 1000

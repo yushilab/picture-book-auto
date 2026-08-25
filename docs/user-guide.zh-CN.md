@@ -23,7 +23,7 @@ python -m pip install -e .
 video-studio init children-story .\my-first-video --name "我的第一个视频"
 ```
 
-最后一条命令会创建 `my-first-video` 文件夹。若你要做带出处和观点核验的内容，可把 `children-story` 改成 `classic-commentary`。
+最后一条命令会创建 `my-first-video` 文件夹。若你要做带出处和观点核验的内容，可把 `children-story` 改成 `classic-commentary`；若你已经找到一条可使用的视频素材，则改成 `single-clip-narration`。
 
 ## 认识三个重要文件
 
@@ -34,6 +34,16 @@ video-studio init children-story .\my-first-video --name "我的第一个视频"
 - `state\review.yaml`：记录人工是否已看过剧本、图片和最终视频。
 
 第一次可以直接修改模板里的文字。图片文件名必须与 `episode.yaml` 中的 `image` 一致，例如第一幕填写 `assets/images/01-opening.png`，就把图片放到同一个位置。
+
+## 使用一条视频素材解说
+
+`single-clip-narration` 不需要每幕图片。把已下载、确认可用的视频放到 `assets/clips/`，然后在 `episode.yaml` 的 `media` 中填写：
+
+- `file`：本地视频文件路径；
+- `trim_start_ms`、`trim_end_ms`：本次使用的视频起止时间；
+- `source`：原始素材页、平台、作者、许可证和下载日期。
+
+原视频的整条音轨会被静音，不会保留其中的音乐、人声或环境声。成片只输出自己生成的配音和可选 BGM。旁白加镜头停留时间不能超过所选视频时长；第一版不会自动循环、拼接或延长素材。
 
 ## 推荐制作顺序
 
@@ -98,4 +108,5 @@ video-studio package .\my-first-video\episodes\001-first-video\episode.yaml
 - **提示找不到 FFmpeg**：安装 FFmpeg 并加入 `PATH`，或设置 `VIDEO_STUDIO_FFMPEG` 和 `VIDEO_STUDIO_FFPROBE`。
 - **提示缺少图片或音频**：检查 `episode.yaml` 的路径、图片文件名和音频编号是否一致。
 - **不想立刻开通配音服务**：可以先完成剧本、图片和 `synthesize --dry-run`；真正生成视频前再配置音色与密钥。
+- **单条视频时长不够**：缩短解说、减少停留时间，或选择更长的连续片段；不要通过默认流程重复循环素材。
 - **想更换配音服务**：当前默认是腾讯云。项目已把配音放在独立适配器中，开发者可新增供应商，不必改动剧本和渲染流程。

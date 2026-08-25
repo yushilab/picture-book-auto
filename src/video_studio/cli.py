@@ -8,7 +8,7 @@ import typer
 import yaml
 
 from .captions import write_captions
-from .media import build_render_command, toolchain, video_probe, write_run_report, run_render
+from .media import build_render_command, build_single_clip_render_command, file_sha256, toolchain, validate_single_clip_source, video_probe, write_run_report, run_render
 from .project import initialise_project, load_brief, load_episode, load_project, project_root_for_episode, read_yaml
 from .providers import resolve_voice_provider
 from .timeline import build_timeline, write_timeline
@@ -28,7 +28,10 @@ def context(episode_path: Path):
 
 
 def require_assets(episode_root: Path, episode) -> list[str]:
-    missing = [shot.image for shot in episode.shots if not (episode_root / shot.image).exists()]
+    if episode.media:
+        missing = [episode.media.file] if not (episode_root / episode.media.file).exists() else []
+    else:
+        missing = [shot.image for shot in episode.shots if shot.image is None or not (episode_root / shot.image).exists()]
     if not (episode_root / episode.publishing.cover_image).exists():
         missing.append(episode.publishing.cover_image)
     return missing
@@ -53,12 +56,12 @@ def require_approval(episode_root: Path, field: str, message: str) -> None:
 @app.command("templates")
 def templates() -> None:
     """List the included content templates."""
-    typer.echo("children-story\nclassic-commentary")
+    typer.echo("children-story\nclassic-commentary\nsingle-clip-narration")
 
 
 @app.command("init")
 def init_project(
-    template: str = typer.Argument(..., help="children-story or classic-commentary"),
+    template: str = typer.Argument(..., help="children-story, classic-commentary, or single-clip-narration"),
     destination: Path = typer.Argument(...),
     name: str = typer.Option(..., help="Project or series name."),
 ) -> None:
@@ -191,12 +194,29 @@ def render(
         raise typer.BadParameter("Run timeline and captions before rendering.")
     data = json.loads(timeline_path.read_text(encoding="utf-8"))
     output = episode_root / "output" / f"{manifest.id}.mp4"
-    command = build_render_command(project, episode_root, data, captions_path, output)
+    if manifest.media:
+        required_duration_ms = int(data[-1]["end_ms"]) - int(data[0]["start_ms"])
+        try:
+            validate_single_clip_source(manifest.media, episode_root, required_duration_ms, toolchain()["ffprobe"])
+        except (FileNotFoundError, ValueError) as error:
+            raise typer.BadParameter(str(error)) from error
+        command = build_single_clip_render_command(project, episode_root, data, captions_path, output, manifest.media)
+    else:
+        command = build_render_command(project, episode_root, data, captions_path, output)
     if dry_run:
         typer.echo(" ".join(command))
         return
     run_render(command, output)
-    report = write_run_report(episode_root / "runs", command, {"video": str(output)}, {"render": "passed"})
+    artifacts = {"video": str(output)}
+    if manifest.media:
+        source_clip = episode_root / manifest.media.file
+        artifacts["source_clip"] = {
+            "file": str(source_clip),
+            "sha256": file_sha256(source_clip),
+            "selected_range_ms": {"start": manifest.media.trim_start_ms, "end": manifest.media.trim_end_ms},
+            "source": manifest.media.source.model_dump(),
+        }
+    report = write_run_report(episode_root / "runs", command, artifacts, {"render": "passed"})
     typer.echo(f"Created: {output}\nReport: {report}")
 
 
