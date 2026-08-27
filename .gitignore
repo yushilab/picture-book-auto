@@ -9,10 +9,33 @@ tmp/
 
 # Existing private productions and unverified media are deliberately kept local.
 # The public starter project contains only src/, templates/, examples/, docs/, tests/, and skills/.
-艾拉的成长日记/
-小熊波比/
-episodes/
-assets/
+series/
+!series/
+series/*
+!series/.gitkeep
+!series/艾拉的成长日记/
+series/艾拉的成长日记/*
+!series/艾拉的成长日记/.gitkeep
+!series/小熊波比/
+series/小熊波比/*
+!series/小熊波比/.gitkeep
+!series/stock-fall-archive/
+series/stock-fall-archive/*
+!series/stock-fall-archive/.gitkeep
+archive/
+!archive/
+archive/*
+!archive/.gitkeep
+!archive/legacy-episodes/
+archive/legacy-episodes/*
+!archive/legacy-episodes/.gitkeep
+shared-assets/
+!shared-assets/
+shared-assets/*
+!shared-assets/.gitkeep
+!shared-assets/music/
+shared-assets/music/*
+!shared-assets/music/.gitkeep
 scripts/
 story-foundation.md
 

@@ -1,6 +1,6 @@
 # Video Narrative Studio
 
-> [中文说明](README.zh-CN.md) · [Architecture (English)](docs/architecture.en.md) · [架构说明](docs/architecture.md)
+> [中文说明](README.zh-CN.md) · [Architecture (English)](docs/architecture.en.md) · [架构说明](docs/architecture.md) · [Project structure](PROJECT-STRUCTURE.md)
 
 A tool that can generate images and narration scripts, then combine them into a video. Write what each scene says and shows, add the corresponding images, and the project uses the real voice duration to arrange scenes, create synced captions, render the video, and prepare local posting materials.
 
@@ -11,6 +11,17 @@ This repository contains:
 - `skills/video-narrative-studio/`: a Codex Skill that orchestrates the CLI.
 
 This public repository contains no real series assets, account data, credentials, fonts, music, or rendered videos.
+
+## Local content layout
+
+Content productions are kept separate from the production toolchain:
+
+- `series/`: active series; the local workspace currently contains Ella's Growth Diary, Little Bear Bobby, and Stock Fall Archive.
+- `shared-assets/`: reusable cross-series resources such as music.
+- `archive/legacy-episodes/`: archived projects formerly stored in the root `episodes/` folder.
+- `src/`, `skills/`, and `scripts/`: the production engine, workflow, and helper scripts.
+
+The remote repository keeps only the directory skeleton and documentation; local media, publishing files, and production intermediates remain ignored. See [PROJECT-STRUCTURE.md](PROJECT-STRUCTURE.md) for details.
 
 ## Design principles
 

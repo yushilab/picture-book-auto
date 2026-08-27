@@ -1,6 +1,6 @@
 # Video Narrative Studio
 
-> [English README](README.md) · [架构说明](docs/architecture.md) · [Architecture (English)](docs/architecture.en.md)
+> [English README](README.md) · [架构说明](docs/architecture.md) · [Architecture (English)](docs/architecture.en.md) · [项目结构](PROJECT-STRUCTURE.md)
 
 可以自动生成图片和解说词并且合成视频的小工具。你只要写好每一幕要说什么、画什么，再放入对应图片；项目会根据真实配音时长安排画面、生成同步字幕、导出视频，并整理好本地发布素材。
 
@@ -11,6 +11,17 @@
 - `skills/video-narrative-studio/`：供 Codex 调用 CLI 的 Skill。
 
 公开仓库不包含任何真实系列素材、账号资料、密钥、字体、音乐或成片。
+
+## 本地内容结构
+
+项目将内容生产与工具源码分开管理：
+
+- `series/`：当前运营的系列；本地现有“艾拉的成长日记”“小熊波比”和“股票沉浮档案”。
+- `shared-assets/`：跨系列可复用的音乐等资源。
+- `archive/legacy-episodes/`：原根目录 `episodes/` 的历史项目归档。
+- `src/`、`skills/`、`scripts/`：生产工具、工作流与辅助脚本。
+
+远程仓库只保留这些目录的骨架和说明；本地媒体、发布物和生产中间文件继续忽略。完整说明见 [PROJECT-STRUCTURE.md](PROJECT-STRUCTURE.md)。
 
 ## 设计原则
 
